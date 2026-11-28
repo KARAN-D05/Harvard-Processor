@@ -2,7 +2,9 @@
 The processor follows a **Harvard architecture** with separate program and data memories, a custom Instruction Set Architecture (ISA), a **hardwired control unit**, and a **multiplexer-based internal data bus** for datapath communication.
 
 > **Core:** 242.7 MHz | 3,375.74 µm² | 0.492 mW <br>
-> **Peak Instruction Throughput:** 121.35 MIPS
+> **Peak Instruction Throughput:** 121.35 MIPS <br>
+> **Energy per Cycle (EPC):** 2.027 pJ/cycle <br>
+> **Energy per Instruction (EPI):** 4.054 pJ/instruction
 
 `
 Demonstrated at 8-bit but configurable to any data width at instantiation.
@@ -307,13 +309,17 @@ The optimized processor was synthesized using the Sky130 HD standard cell librar
 
 #### Core-Level Analysis (RAM Excluded)
 | Metric | Baseline | Optimized | Change |
-|-------|---------|----------|-------|
+|---|---|---|---|
 | Core Area | 3666.02 µm² | 3375.74 µm² | **-7.92%** |
-| Critical Path | 3.831 ns | 4.120 ns | **+7.55%** |
-| Maximum Frequency | 261 MHz | 242.7 MHz | **-7.01%** |
-| Estimated Power | 0.617 mW | 0.492 mW | -20.26% |
+| Critical Path | 3.831 ns | 4.120 ns | +7.55% |
+| Maximum Frequency | 261 MHz | 242.7 MHz | -7.01% |
+| Estimated Power | 0.617 mW | 0.492 mW | **-20.26%** |
 | Steady-State CPI | ~2.54 | **2.00** | **-21.3%** |
 | Instruction Throughput | 102.76 MIPS | **121.35 MIPS** | **+18.09%** |
+| Energy per Cycle (EPC) | 2.364 pJ/cycle | 2.027 pJ/cycle | **-14.25%** |
+| Energy per Instruction (EPI) | 6.005 pJ/instruction | 4.054 pJ/instruction | **-32.48%** |
+
+> Power estimates are evaluated at each configuration’s maximum operating frequency; therefore, the reported Power, EPC and EPI represent maximum-frequency operating-point estimates and may be lower at reduced clock frequencies.
 
 ### 📝 Observation
 
