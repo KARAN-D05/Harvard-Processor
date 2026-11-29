@@ -5,6 +5,7 @@ An ultra-compact, low-power processor following a Harvard architecture, featurin
 > **Peak Instruction Throughput:** 121.35 MIPS <br>
 > **Energy per Cycle (EPC):** 2.027 pJ/cycle <br>
 > **Energy per Instruction (EPI):** 4.054 pJ/instruction <br>
+> **Technology Node:** Sky130HD
 
 `
 Demonstrated at 8-bit but configurable to any data width at instantiation.
