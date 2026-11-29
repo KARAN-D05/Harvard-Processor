@@ -1,10 +1,11 @@
 # Multi-Cycle Harvard Processor
-The processor follows a **Harvard architecture** with separate program and data memories, a custom Instruction Set Architecture (ISA), a **hardwired control unit**, and a **multiplexer-based internal data bus** for datapath communication.
+An ultra-compact, low-power processor following a **Harvard architecture** with separate program and data memories, a custom Instruction Set Architecture (ISA), a **hardwired control unit**, and a **multiplexer-based internal data bus** for datapath communication.
 
 > **Core:** 242.7 MHz | 3,375.74 µm² | 0.492 mW <br>
 > **Peak Instruction Throughput:** 121.35 MIPS <br>
 > **Energy per Cycle (EPC):** 2.027 pJ/cycle <br>
-> **Energy per Instruction (EPI):** 4.054 pJ/instruction
+> **Energy per Instruction (EPI):** 4.054 pJ/instruction <br>
+> **Technology Node:** Sky130HD
 
 `
 Demonstrated at 8-bit but configurable to any data width at instantiation.
