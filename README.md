@@ -256,6 +256,58 @@ DONE:
 <sub>Waveform showing execution of the software-based integer square root program. The input value <code>0xFF</code> is stored at RAM location <code>0x04</code>, and the final result <code>0x0F</code> is produced .</sub>
 </p>
 
+## 📊 Performance Evaluation
+
+An architectural optimization eliminating the Memory Address Register (MAR) increased the proportion of the ISA executing in 2 T-states from 84% to 100%, resulting in a uniform **2-cycle instruction execution** across the ISA.
+
+The processor was evaluated using three benchmark programs: Maximum of Two Numbers, Unsigned Multiplication, and 2×2 Matrix Multiplication.
+
+| Benchmark | Maximum Speedup | Maximum Clock Cycles Saved |
+|-----------|----------------|---------------------------|
+| Maximum | 1.250× | 3 |
+| Unsigned Multiplication | 1.269× | 1786 |
+| 2×2 Matrix Multiplication | 1.231× | 12256 |
+
+### 🧪 Post-Synthesis Evaluation
+
+The optimized processor was synthesized using the Sky130 HD standard cell library and compared against the baseline implementation.
+
+#### Core-Level Analysis (RAM Excluded)
+| Metric | Baseline | Optimized | Change |
+|---|---|---|---|
+| Core Area | 3666.02 µm² | 3375.74 µm² | **-7.92%** |
+| Critical Path | 3.831 ns | 4.120 ns | +7.55% |
+| Maximum Frequency | 261 MHz | 242.7 MHz | -7.01% |
+| Estimated Power | 0.617 mW | 0.492 mW | **-20.26%** |
+| Steady-State CPI | ~2.54 | **2.00** | **-21.3%** |
+| Instruction Throughput | 102.76 MIPS | **121.35 MIPS** | **+18.09%** |
+| Energy per Cycle (EPC) | 2.364 pJ/cycle | 2.027 pJ/cycle | **-14.25%** |
+| Energy per Instruction (EPI) | 6.005 pJ/instruction | 4.054 pJ/instruction | **-32.48%** |
+| Power Efficiency | 166.55 MIPS/mW |	246.65 MIPS/mW | +48.09% |
+| Area Efficiency |	28,030 MIPS/mm² |	35,948 MIPS/mm² |	+28.25% |
+
+> Power estimates are evaluated at each configuration’s maximum operating frequency; therefore, the reported Power, EPC and EPI represent maximum-frequency operating-point estimates and may be lower at reduced clock frequencies.
+
+#### System-Level Analysis
+| Metric | Baseline | Optimized | Change |
+|-------|---------|----------|-------|
+| Area | 80347.06 µm² | 80091.81 µm² | **-0.32%** |
+| Critical Path | 25.55 ns | 25.65 ns | **Essentially Unchanged** |
+| Maximum Frequency | ~39 MHz | ~39 MHz | **Unchanged** |
+| Total Power | 8.67 mW | 8.64 mW | **-0.35%** |
+| Steady-State CPI | ~2.54 | **2.00** | **-21.3%** |
+| Instruction Throughput | ~15.35 MIPS | **19.5 MIPS** | **+27.1%** |
+
+> The optimization therefore represents a favorable architectural trade-off: a negligible impact on physical implementation (area, timing, and power) in exchange for substantial reductions in execution cycles and up to 1.269× speedup on memory-intensive workloads.
+
+### 📝 Observation (System-Level)
+
+Removing the Memory Address Register (MAR) produced a modest reduction in silicon area and power while leaving the processor's critical path and maximum operating frequency essentially unchanged. Since the MAR was not part of the critical timing path, eliminating it primarily reduced the latency of memory instructions rather than increasing the clock frequency.
+
+Consequently, the optimization preserves the processor's physical implementation characteristics while substantially improving architectural performance. Memory-intensive workloads execute with significantly fewer clock cycles saving thousands of cycles for larger benchmarks without requiring additional hardware resources or sacrificing operating frequency.
+
+Detailed analytical performance models, Amdahl's Law validation, workload analysis, and experimental methodology are documented in the [Architectural Studies](Architectural-Studies/MAR_Optimization) folder.
+
 ## 🔬 Physical Characterization
 
 The following table summarizes post-synthesis implementation results obtained using the Sky130 HD standard-cell library.
@@ -278,58 +330,6 @@ Timing results correspond to constrained static timing analysis using a 10 ns cl
 | [Computer](Computer) | 80347.06 µm² | 25.55 ns | ~39 MHz | 8.67 mW |
 
 > Note: The reported RAM area and timing correspond to a behavioral Verilog memory synthesized entirely using Sky130 HD standard cells. In the absence of a dedicated SRAM macro, the memory is implemented using flip-flops together with hierarchical multiplexing logic. This register-based memory dominates the processor's area and critical path, with the worst-case path originating from the Memory Address Register (MAR) through the synthesized memory network, where the **lower address bits experience the highest effective capacitive loading due to the hierarchical multiplexer structure resulting in a significantly increased Clock-to-Q delay** through the synthesized memory network. Further discussion and experimental characterization are provided in [processor documentation](https://github.com/KARAN-D05/Harvard-Processor/tree/main/Computer#timing-analysis) folder.
-
-## 📊 Performance Evaluation
-
-An architectural optimization eliminating the Memory Address Register (MAR) increased the proportion of the ISA executing in 2 T-states from 84% to 100%, resulting in a uniform **2-cycle instruction execution** across the ISA.
-
-The processor was evaluated using three benchmark programs: Maximum of Two Numbers, Unsigned Multiplication, and 2×2 Matrix Multiplication.
-
-| Benchmark | Maximum Speedup | Maximum Clock Cycles Saved |
-|-----------|----------------|---------------------------|
-| Maximum | 1.250× | 3 |
-| Unsigned Multiplication | 1.269× | 1786 |
-| 2×2 Matrix Multiplication | 1.231× | 12256 |
-
-### 🧪 Post-Synthesis Evaluation
-
-The optimized processor was synthesized using the Sky130 HD standard cell library and compared against the baseline implementation.
-
-#### System-Level Analysis
-| Metric | Baseline | Optimized | Change |
-|-------|---------|----------|-------|
-| Area | 80347.06 µm² | 80091.81 µm² | **-0.32%** |
-| Critical Path | 25.55 ns | 25.65 ns | **Essentially Unchanged** |
-| Maximum Frequency | ~39 MHz | ~39 MHz | **Unchanged** |
-| Total Power | 8.67 mW | 8.64 mW | **-0.35%** |
-| Steady-State CPI | ~2.54 | **2.00** | **-21.3%** |
-| Instruction Throughput | ~15.35 MIPS | **19.5 MIPS** | **+27.1%** |
-
-> The optimization therefore represents a favorable architectural trade-off: a negligible impact on physical implementation (area, timing, and power) in exchange for substantial reductions in execution cycles and up to 1.269× speedup on memory-intensive workloads.
-
-#### Core-Level Analysis (RAM Excluded)
-| Metric | Baseline | Optimized | Change |
-|---|---|---|---|
-| Core Area | 3666.02 µm² | 3375.74 µm² | **-7.92%** |
-| Critical Path | 3.831 ns | 4.120 ns | +7.55% |
-| Maximum Frequency | 261 MHz | 242.7 MHz | -7.01% |
-| Estimated Power | 0.617 mW | 0.492 mW | **-20.26%** |
-| Steady-State CPI | ~2.54 | **2.00** | **-21.3%** |
-| Instruction Throughput | 102.76 MIPS | **121.35 MIPS** | **+18.09%** |
-| Energy per Cycle (EPC) | 2.364 pJ/cycle | 2.027 pJ/cycle | **-14.25%** |
-| Energy per Instruction (EPI) | 6.005 pJ/instruction | 4.054 pJ/instruction | **-32.48%** |
-| Power Efficiency | 166.55 MIPS/mW |	246.65 MIPS/mW | +48.09% |
-| Area Efficiency |	28,030 MIPS/mm² |	35,948 MIPS/mm² |	+28.25% |
-
-> Power estimates are evaluated at each configuration’s maximum operating frequency; therefore, the reported Power, EPC and EPI represent maximum-frequency operating-point estimates and may be lower at reduced clock frequencies.
-
-### 📝 Observation
-
-Removing the Memory Address Register (MAR) produced a modest reduction in silicon area and power while leaving the processor's critical path and maximum operating frequency essentially unchanged. Since the MAR was not part of the critical timing path, eliminating it primarily reduced the latency of memory instructions rather than increasing the clock frequency.
-
-Consequently, the optimization preserves the processor's physical implementation characteristics while substantially improving architectural performance. Memory-intensive workloads execute with significantly fewer clock cycles saving thousands of cycles for larger benchmarks without requiring additional hardware resources or sacrificing operating frequency.
-
-Detailed analytical performance models, Amdahl's Law validation, workload analysis, and experimental methodology are documented in the [Architectural Studies](Architectural-Studies/MAR_Optimization) folder.
 
 ## 🔍 Verification
 
