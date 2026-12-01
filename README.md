@@ -288,6 +288,14 @@ The optimized processor was synthesized using the Sky130 HD standard cell librar
 
 > Power estimates are evaluated at each configuration’s maximum operating frequency; therefore, the reported Power, EPC and EPI represent maximum-frequency operating-point estimates and may be lower at reduced clock frequencies.
 
+##### 📝 Observation (Core-Level)
+
+Removing the Memory Address Register (MAR) reduced the core area by 7.92% and estimated power by 20.26%, demonstrating a more compact and power-efficient implementation. However, the maximum operating frequency decreased by 7.01%, indicating a modest increase in the core's critical path delay. Unlike the system-level analysis, where register-based RAM dominates the critical path, excluding RAM exposes the core's internal timing characteristics and makes the impact of architectural changes on critical path timing observable.
+
+Despite the frequency reduction, the optimization improves steady-state CPI from approximately 2.54 to 2.00, increasing peak instruction throughput by 18.09%. This demonstrates that the architectural performance improvement from MAR removal is independent of clock frequency: fewer execution cycles per instruction compensate for the lower operating frequency, resulting in higher overall instruction throughput.
+
+Detailed analytical performance models, Amdahl's Law validation, workload analysis, and experimental methodology are documented in the [Architectural Studies](Architectural-Studies/MAR_Optimization) folder.
+
 #### System-Level Analysis
 | Metric | Baseline | Optimized | Change |
 |-------|---------|----------|-------|
@@ -300,9 +308,9 @@ The optimized processor was synthesized using the Sky130 HD standard cell librar
 
 > The optimization therefore represents a favorable architectural trade-off: a negligible impact on physical implementation (area, timing, and power) in exchange for substantial reductions in execution cycles and up to 1.269× speedup on memory-intensive workloads.
 
-### 📝 Observation (System-Level)
+##### 📝 Observation (System-Level)
 
-Removing the Memory Address Register (MAR) produced a modest reduction in silicon area and power while leaving the processor's critical path and maximum operating frequency essentially unchanged. Since the MAR was not part of the critical timing path, eliminating it primarily reduced the latency of memory instructions rather than increasing the clock frequency.
+Removing the Memory Address Register (MAR) produced a modest reduction in silicon area and power while leaving the processor's critical path and maximum operating frequency essentially unchanged. The system-level critical path remains dominated by the register-based RAM implementation, which masks any timing impact from changes to the processor core. Since the MAR was not part of the critical timing path, eliminating it primarily reduced the latency of memory instructions rather than increasing the clock frequency.
 
 Consequently, the optimization preserves the processor's physical implementation characteristics while substantially improving architectural performance. Memory-intensive workloads execute with significantly fewer clock cycles saving thousands of cycles for larger benchmarks without requiring additional hardware resources or sacrificing operating frequency.
 
