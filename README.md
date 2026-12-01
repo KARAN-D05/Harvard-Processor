@@ -283,8 +283,8 @@ The optimized processor was synthesized using the Sky130 HD standard cell librar
 | Instruction Throughput | 102.76 MIPS | **121.35 MIPS** | **+18.09%** |
 | Energy per Cycle (EPC) | 2.364 pJ/cycle | 2.027 pJ/cycle | **-14.25%** |
 | Energy per Instruction (EPI) | 6.005 pJ/instruction | 4.054 pJ/instruction | **-32.48%** |
-| Power Efficiency | 166.55 MIPS/mW |	246.65 MIPS/mW | +48.09% |
-| Area Efficiency |	28,030 MIPS/mm² |	35,948 MIPS/mm² |	+28.25% |
+| Power Efficiency | 166.55 MIPS/mW |	246.65 MIPS/mW | **+48.09%** |
+| Area Efficiency |	28,030 MIPS/mm² |	35,948 MIPS/mm² |	**+28.25%** |
 
 > Power estimates are evaluated at each configuration’s maximum operating frequency; therefore, the reported Power, EPC and EPI represent maximum-frequency operating-point estimates and may be lower at reduced clock frequencies.
 
