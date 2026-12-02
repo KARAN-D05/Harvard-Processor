@@ -1,13 +1,15 @@
 # Multi-Cycle Harvard Processor
 The processor follows a Harvard architecture with separate program and data memories, a custom Instruction Set Architecture (ISA), a hardwired control unit, and a multiplexer-based internal data bus for datapath communication.
 
-> **Core:** 242.7 MHz | 3375.74 µm² | 0.492 mW  
+> **Core Frequency:** 242.7 MHz  
+> **Core Area:** 3375.74 µm²  
+> **Power:** 0.492 mW  
 > **Instruction Throughput:** 121.35 MIPS  
 > **Energy per Cycle (EPC):** 2.027 pJ/cycle  
 > **Energy per Instruction (EPI):** 4.054 pJ/instruction  
-> **Power Efficiency:** 246.65 MIPS/mW
-> **Area Efficiency:** 35.948 BIPS/mm²
-> **Technology:** Sky130HD  
+> **Power Efficiency:** 246.65 MIPS/mW  
+> **Area Efficiency:** 35.948 BIPS/mm²  
+> **Technology:** Sky130HD
 
 `
 Demonstrated at 8-bit but configurable to any data width at instantiation.
