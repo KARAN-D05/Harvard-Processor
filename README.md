@@ -7,7 +7,7 @@ The processor follows a Harvard architecture with separate program and data memo
 > **Energy per Instruction (EPI):** 4.054 pJ/instruction  
 > **Power Efficiency:** 246.65 MIPS/mW
 > **Area Efficiency:** 35.948 BIPS/mm²
-> **Technology:** Sky130HD
+> **Technology:** Sky130HD  
 
 `
 Demonstrated at 8-bit but configurable to any data width at instantiation.
