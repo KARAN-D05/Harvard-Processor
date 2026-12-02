@@ -5,7 +5,7 @@ The processor follows a Harvard architecture with separate program and data memo
 > **Instruction Throughput:** 121.35 MIPS  
 > **Energy per Cycle (EPC):** 2.027 pJ/cycle  
 > **Energy per Instruction (EPI):** 4.054 pJ/instruction  
-> **Power Efficiency:** 246.65 MIPS/mW  
+> **Power Efficiency:** 246.65 MIPS/mW
 > **Area Efficiency:** 35.948 BIPS/mm²
 > **Technology:** Sky130HD
 
