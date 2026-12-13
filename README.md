@@ -26,6 +26,40 @@ Demonstrated at 8-bit but configurable to any data width at instantiation.
   <img src="Computer/images/Computer_org.png" width="800"/>
 </p>
 
+## ⚙️ Supported Instructions
+
+| Instruction | Addressing Mode | Operation | Original T-States | Optimized T-States |
+|---|---|---|:---:|:---:|
+| `LOAD A <imm>` | Immediate | A ← imm | 2 | **2** |
+| `LOAD B <imm>` | Immediate | B ← imm | 2 | **2** |
+| `LDA <addr>` | Direct Memory | A ← RAM[addr] | 3 | **2** |
+| `LDB <addr>` | Direct Memory | B ← RAM[addr] | 3 | **2** |
+| `STA <addr>` | Direct Memory | RAM[addr] ← A | 3 | **2** |
+| `STB <addr>` | Direct Memory | RAM[addr] ← B | 3 | **2** |
+| `ADD` | Register | A ← A + B | 2 | **2** |
+| `SUB` | Register | A ← A − B | 2 | **2** |
+| `AND` | Register | A ← A & B | 2 | **2** |
+| `OR` | Register | A ← A OR B | 2 | **2** |
+| `XOR` | Register | A ← A ^ B | 2 | **2** |
+| `NOT` | Register | A ← ~A | 2 | **2** |
+| `PASS A` | Register | A ← A | 2 | **2** |
+| `PASS B` | Register | A ← B | 2 | **2** |
+| `JMP <addr>` | Direct | PC ← addr | 2 | **2** |
+| `JC <addr>` | Direct | Jump if Carry = 1 | 2 | **2** |
+| `JZ <addr>` | Direct | Jump if Zero = 1 | 2 | **2** |
+| `JEQ <addr>` | Direct | Jump if A == B | 2 | **2** |
+| `JGT <addr>` | Direct | Jump if A > B | 2 | **2** |
+| `JLT <addr>` | Direct | Jump if A < B | 2 | **2** |
+| `JN <addr>` | Direct | Jump if Negative = 1 | 2 | **2** |
+| `JNC <addr>` | Direct | Jump if Carry = 0 | 2 | **2** |
+| `JNZ <addr>` | Direct | Jump if Zero = 0 | 2 | **2** |
+| `NOP` | Implied | No Operation | 2 | **2** |
+| `HLT` | Implied | Halt Processor | 2 | **2** |
+
+> Original T-state counts include the universal Fetch cycle (T0). The optimized implementation completes every instruction in **2 T-states total, including the Fetch cycle**.
+
+For detailed instruction encodings, opcode assignments, ALU operation mappings, and instruction-to-control signal mappings, refer to [ISA.md](ISA.md).
+
 ## 📚 Documentation
 - [Instruction Set Architecture](ISA.md)
 - [Computer Organization](Organization.md)
