@@ -9,10 +9,6 @@ The processor follows a low-latency execution model and Harvard architecture wit
 > **Area Efficiency:** 35.948 BIPS/mm²  
 > **Technology:** Sky130HD
 
-`
-Demonstrated at 8-bit but configurable to any data width at instantiation.
-`
-
 ## 🛠️ Tools & Technologies
 ![Icarus Verilog](https://img.shields.io/badge/Icarus_Verilog-Simulation-1E88E5?style=flat-square)
 ![Verilator](https://img.shields.io/badge/Verilator-Linting-00897B?style=flat-square)
