@@ -60,6 +60,23 @@ Demonstrated at 8-bit but configurable to any data width at instantiation.
 
 For detailed instruction encodings, opcode assignments, ALU operation mappings, and instruction-to-control signal mappings, refer to [ISA.md](ISA.md).
 
+### Comparison Semantics
+
+`JGT`, `JLT`, and `JEQ` operate on stored comparison flags (AGTB and AEQB).
+Due to the processor's low-latency execution model, these flags capture the relationship between A and B before an ALU instruction's result is written back.
+To compare the updated value of A against B, execute `PASS A` before the conditional branch.
+
+For convenience, the following pseudo-instruction conventions apply:
+
+- `JGT.pre <addr>` = `JGT <addr>`
+- `JGT.post <addr>` = `PASS A` ; `JGT <addr>`
+- `JLT.pre <addr>` = `JLT <addr>`
+- `JLT.post <addr>` = `PASS A` ; `JLT <addr>`
+- `JEQ.pre <addr>` = `JEQ <addr>`
+- `JEQ.post <addr>` = `PASS A` ; `JEQ <addr>`
+
+These are programming conventions, not additional ISA instructions.
+
 ## 📚 Documentation
 - [Instruction Set Architecture](ISA.md)
 - [Computer Organization](Organization.md)
