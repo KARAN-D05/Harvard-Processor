@@ -69,7 +69,7 @@ To compare the updated value of A against B, execute `PASS A` before the conditi
 The following pseudo-instruction conventions provide both comparison semantics:
 
 | Pseudo-instruction | Expansion | Total T-States |
-|---|---|---:|
+|---|---|:---:|
 | `JGT.pre <addr>` | `JGT <addr>` | 2 |
 | `JGT.post <addr>` | `PASS A` ; `JGT <addr>` | 4 |
 | `JLT.pre <addr>` | `JLT <addr>` | 2 |
