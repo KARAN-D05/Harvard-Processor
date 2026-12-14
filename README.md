@@ -1,5 +1,5 @@
 # Multi-Cycle Harvard Processor
-The processor follows a low-latency execution model and Harvard architecture with separate program and data memories, a custom ISA, a hardwired control unit, and a multiplexer-based internal data bus for datapath communication.
+The processor follows a low-latency execution model and Harvard architecture with separate program and data memories, a custom Instruction Set Architecture (ISA), a hardwired control unit, and a multiplexer-based internal data bus for datapath communication.
 
 > **Core:** 242.7 MHz | 3375.74 µm² | 0.492 mW   
 > **Instruction Throughput:** 121.35 MIPS  
