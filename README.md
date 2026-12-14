@@ -78,6 +78,8 @@ The following pseudo-instruction conventions provide both comparison semantics:
 
 These are programming conventions, not additional ISA instructions.
 
+> **Impact on ISA Execution Latency:** By adopting a common-case fast approach with the `PASS A` workaround, the initial implementation achieved 2-T-state execution for **84% of the ISA**, compared to just **52%** without this optimization. Combined with the subsequent Memory Address Register (MAR) removal, which optimized the remaining 4 memory instructions, the processor achieved **100% 2-T-state execution across all supported instructions**.
+
 ## 📚 Documentation
 - [Instruction Set Architecture](ISA.md)
 - [Computer Organization](Organization.md)
