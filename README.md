@@ -1,5 +1,5 @@
 # Multi-Cycle Harvard Processor
-The processor follows a Harvard architecture with separate program and data memories, a custom Instruction Set Architecture (ISA), a hardwired control unit, and a multiplexer-based internal data bus for datapath communication.
+The processor follows a low-latency execution model and Harvard architecture with separate program and data memories, a custom Instruction Set Architecture (ISA), a hardwired control unit, and a multiplexer-based internal data bus for datapath communication.
 
 > **Core:** 242.7 MHz | 3375.74 µm² | 0.492 mW   
 > **Instruction Throughput:** 121.35 MIPS  
@@ -62,18 +62,20 @@ For detailed instruction encodings, opcode assignments, ALU operation mappings, 
 
 ### Comparison Semantics
 
-`JGT`, `JLT`, and `JEQ` operate on stored comparison flags (AGTB and AEQB).
-Due to the processor's low-latency execution model, these flags capture the relationship between A and B before an ALU instruction's result is written back.
+`JGT`, `JLT`, and `JEQ` operate on stored comparison flags (AGTB and AEQB). Due to the processor's low-latency execution model, these flags capture the relationship between A and B before an ALU instruction's result is written back.
+
 To compare the updated value of A against B, execute `PASS A` before the conditional branch.
 
-For convenience, the following pseudo-instruction conventions apply:
+The following pseudo-instruction conventions provide both comparison semantics:
 
-- `JGT.pre <addr>` = `JGT <addr>`
-- `JGT.post <addr>` = `PASS A` ; `JGT <addr>`
-- `JLT.pre <addr>` = `JLT <addr>`
-- `JLT.post <addr>` = `PASS A` ; `JLT <addr>`
-- `JEQ.pre <addr>` = `JEQ <addr>`
-- `JEQ.post <addr>` = `PASS A` ; `JEQ <addr>`
+| Pseudo-instruction | Expansion | Total T-States |
+|---|---|---:|
+| `JGT.pre <addr>` | `JGT <addr>` | 2 |
+| `JGT.post <addr>` | `PASS A` ; `JGT <addr>` | 4 |
+| `JLT.pre <addr>` | `JLT <addr>` | 2 |
+| `JLT.post <addr>` | `PASS A` ; `JLT <addr>` | 4 |
+| `JEQ.pre <addr>` | `JEQ <addr>` | 2 |
+| `JEQ.post <addr>` | `PASS A` ; `JEQ <addr>` | 4 |
 
 These are programming conventions, not additional ISA instructions.
 
