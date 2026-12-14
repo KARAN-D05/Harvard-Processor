@@ -62,8 +62,9 @@ For detailed instruction encodings, opcode assignments, ALU operation mappings, 
 
 To compare the updated value of A against B, execute `PASS A` before the conditional branch.
 
+These conventions provide a programmer-friendly abstraction over the processor's comparison-flag timing, allowing both comparison semantics to be expressed without requiring knowledge of the underlying microarchitectural execution model.
+
 The following pseudo-instruction conventions provide both comparison semantics:
-> These conventions provide a programmer-friendly abstraction over the processor's comparison-flag timing, allowing both comparison semantics to be expressed without requiring knowledge of the underlying microarchitectural execution model.
 
 | Pseudo-instruction | Operation | Expansion | Semantic Execution (T-States) |
 |---|---|---|:---:|
