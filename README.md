@@ -61,7 +61,7 @@ For detailed instruction encodings, opcode assignments, ALU operation mappings, 
 
 ### Comparison Semantics
 
-`JGT`, `JLT`, and `JEQ` operate on stored comparison flags (AGTB and AEQB). Due to the processor's low-latency execution model, these flags capture the relationship between A and B before an ALU instruction's result is written back, giving ALU instructions fused compare-and-arithmetic semantics.
+`JGT`, `JLT`, and `JEQ` operate on stored comparison flags (AGTB and AEQB). Due to the processor's low-latency execution model, these flags capture the relationship between A and B before an ALU instruction's result is written back, giving ALU instructions **fused compare-and-arithmetic** semantics.
 
 The comparator operates independently of the ALU datapath, evaluating the original operands in parallel with ALU execution. This allows comparison and arithmetic/logical computation to proceed concurrently within the same instruction execution window without introducing additional latency.
 
