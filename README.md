@@ -87,7 +87,7 @@ These are programming conventions, not additional ISA instructions.
 
 By adopting a common-case fast approach with the `PASS A` workaround, the initial implementation achieved 2-T-state execution for **84% of the ISA**, compared to just **52%** without this optimization. Rather than introducing an additional execution cycle for ALU operations to obtain post-computation comparison semantics, the PASS A convention provides an explicit mechanism to refresh comparison flags. This preserves both .pre and .post computation comparison semantics while maintaining the low-latency execution model.
 
-> Combined with the subsequent Memory Address Register (MAR) removal, which optimized the remaining 4 memory instructions, the processor achieved **100% 2-T-state execution across all supported instructions**.
+> Combined with the subsequent Memory Address Register removal, which optimized the remaining 4 memory instructions, the processor achieved **100% 2-T-state execution across all supported instructions**.
 
 ## 📚 Documentation
 - [Instruction Set Architecture](ISA.md)
